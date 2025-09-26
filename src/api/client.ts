@@ -7,7 +7,7 @@ const PORT = 8087;
 // Use your LAN IP for Android real device; emulator can use 10.0.2.2
 export const API_BASE_URL =
   Platform.OS === 'android'
-    ? `http://10.0.2.2:${PORT}`
+    ? `http://192.168.1.19:${PORT}`
     : `http://localhost:${PORT}`;
 
 const api = axios.create({

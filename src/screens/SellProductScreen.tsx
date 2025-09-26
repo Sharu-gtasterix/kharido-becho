@@ -5,39 +5,55 @@ import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { SellProductStackParamList } from '../navigation/SellProductStack';
 
-type SellProductScreenNavigationProp = NativeStackNavigationProp<SellProductStackParamList, 'SellProduct'>;
+type SellProductScreenNavigationProp = NativeStackNavigationProp<
+  SellProductStackParamList,
+  'SellProduct'
+>;
 
 const SellProductScreen: React.FC = () => {
   const navigation = useNavigation<SellProductScreenNavigationProp>();
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>What are you Selling?</Text>
       <Text style={styles.subtitle}>Add Product</Text>
       <Text style={styles.description}>
-        Lorem ipsum dolor sit amet consectetur ipsum
-        massa turpis monti plotov. Vitae habitant duis
+        Lorem ipsum dolor sit amet consectetur ipsum massa turpis monti plotov.
+        Vitae habitant duis
       </Text>
-      
+
       <View style={styles.grid}>
-        <TouchableOpacity 
+        {/* Car */}
+        <TouchableOpacity
           style={[styles.item, styles.selectedItem]}
           onPress={() => navigation.navigate('AddCarDetails')}
         >
           <Icon name="car" size={30} color="white" />
           <Text style={[styles.itemText, styles.selectedText]}>+ Add Car</Text>
         </TouchableOpacity>
-        
-        <TouchableOpacity style={styles.item}>
+
+        {/* Bike */}
+        <TouchableOpacity
+          style={styles.item}
+          onPress={() => navigation.navigate('AddBikeScreen')}
+        >
           <Icon name="motorbike" size={30} color="black" />
           <Text style={styles.itemText}>+ Add Bike</Text>
         </TouchableOpacity>
-        
-        <TouchableOpacity style={styles.item}>
+
+        {/* Laptop */}
+        <TouchableOpacity
+          style={styles.item}
+          onPress={() => navigation.navigate('AddLaptopScreen')}
+        >
           <Icon name="laptop" size={30} color="black" />
           <Text style={styles.itemText}>+ Add Laptop</Text>
         </TouchableOpacity>
-        
-        <TouchableOpacity style={styles.item}>
+
+        {/* Mobile */}
+        <TouchableOpacity style={styles.item}
+        onPress={()=>navigation.navigate('AddMobileScreen')}
+        >
           <Icon name="cellphone" size={30} color="black" />
           <Text style={styles.itemText}>+ Add Mobile</Text>
         </TouchableOpacity>
@@ -90,10 +106,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginBottom: 16,
     shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
+    shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,

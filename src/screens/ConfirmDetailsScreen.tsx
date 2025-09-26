@@ -99,6 +99,7 @@ const ConfirmDetailsScreen: React.FC = () => {
       {/* Form */}
       <ScrollView style={styles.formContainer} showsVerticalScrollIndicator={false}>
         {renderFormField('Price', 'eg. Rs 15000', 'price', 'numeric')}
+        {renderFormField('Location', 'Hinjawadi,Pune', 'name')}
         {renderFormField('Name', 'eg. Rs 15000', 'name')}
         {renderFormField('Verify Phone Number', 'eg. Rs 15000', 'phoneNumber', 'phone-pad')}
       </ScrollView>

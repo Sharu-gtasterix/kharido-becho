@@ -16,6 +16,7 @@ import SellProductStack from './src/navigation/SellProductStack';
 import MyAdsStack from './src/navigation/MyAdsStack';
 import ProfileScreen from './src/screens/ProfileScreen';
 
+
 import CustomTabBar from './src/components/CustomTabBar';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 
@@ -57,6 +58,7 @@ function MainTabNavigator() {
       <Tab.Screen name="Sell Product" component={SellProductStack} />
       <Tab.Screen name="My Ads" component={MyAdsStack} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
+
     </Tab.Navigator>
   );
 }

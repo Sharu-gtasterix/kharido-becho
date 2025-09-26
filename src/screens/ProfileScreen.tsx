@@ -11,15 +11,22 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {
   launchCamera,
   launchImageLibrary,
   ImagePickerResponse,
 } from 'react-native-image-picker';
 import { useAuth } from '../context/AuthContext';
+import { RootStackParamList } from '../navigation/AppStack'; // ✅ import stack type
+
+type ProfileScreenNavigationProp = NativeStackNavigationProp<
+  RootStackParamList,
+  'Profile'
+>;
 
 const ProfileScreen: React.FC = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<ProfileScreenNavigationProp>();
   const { signOut } = useAuth();
   const [profileImage, setProfileImage] = useState<string | null>(null);
   const [name, setName] = useState('Pramod Patil');
@@ -78,7 +85,7 @@ const ProfileScreen: React.FC = () => {
         style: 'destructive',
         onPress: async () => {
           try {
-            await signOut(); // AuthContext handles API + storage
+            await signOut();
             Alert.alert('Success', 'Logout successful');
           } catch (e) {
             Alert.alert('Error', 'Logout failed. Please try again.');
@@ -94,7 +101,10 @@ const ProfileScreen: React.FC = () => {
 
       {/* Header */}
       <View style={styles.header}>
-        <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.backButton}
+          onPress={() => navigation.goBack()}
+        >
           <Icon name="arrow-left" size={24} color="#333" />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>My Profile</Text>
@@ -104,7 +114,10 @@ const ProfileScreen: React.FC = () => {
       {/* Profile Content */}
       <View style={styles.profileContent}>
         <View style={styles.profileHeader}>
-          <TouchableOpacity style={styles.avatarContainer} onPress={handlePhotoOptions}>
+          <TouchableOpacity
+            style={styles.avatarContainer}
+            onPress={handlePhotoOptions}
+          >
             <Image
               source={
                 profileImage
@@ -130,7 +143,10 @@ const ProfileScreen: React.FC = () => {
               ) : (
                 <Text style={styles.name}>{name}</Text>
               )}
-              <TouchableOpacity style={styles.editButton} onPress={handleEditToggle}>
+              <TouchableOpacity
+                style={styles.editButton}
+                onPress={handleEditToggle}
+              >
                 <Icon
                   name={isEditing ? 'check' : 'pencil-outline'}
                   size={14}
@@ -138,13 +154,55 @@ const ProfileScreen: React.FC = () => {
                 />
               </TouchableOpacity>
             </View>
-            <Text style={styles.username}>@{name.toLowerCase().replace(/\s+/g, '')}</Text>
+            <Text style={styles.username}>
+              @{name.toLowerCase().replace(/\s+/g, '')}
+            </Text>
           </View>
+        </View>
+
+        {/* Menu Options */}
+        <View style={styles.menuContainer}>
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => navigation.navigate('MyOrders')}
+          >
+            <Text style={styles.menuText}>My Orders</Text>
+            <Icon name="chevron-right" size={20} color="#666" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => navigation.navigate('Wishlist')}
+          >
+            <Text style={styles.menuText}>Wishlist</Text>
+            <Icon name="chevron-right" size={20} color="#666" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => navigation.navigate('ChangePassword')}
+          >
+            <Text style={styles.menuText}>Change Password</Text>
+            <Icon name="chevron-right" size={20} color="#666" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.menuItem}
+            onPress={() => navigation.navigate('ChangeLanguage')}
+          >
+            <Text style={styles.menuText}>Change Language</Text>
+            <Icon name="chevron-right" size={20} color="#666" />
+          </TouchableOpacity>
         </View>
 
         {/* 🚪 Logout Button */}
         <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
-          <Icon name="logout" size={18} color="#fff" style={{ marginRight: 8 }} />
+          <Icon
+            name="logout"
+            size={18}
+            color="#fff"
+            style={{ marginRight: 8 }}
+          />
           <Text style={styles.logoutText}>Logout</Text>
         </TouchableOpacity>
       </View>
@@ -168,7 +226,7 @@ const styles = StyleSheet.create({
   backButton: { padding: 5 },
   headerTitle: { fontSize: 18, fontWeight: '600', color: '#333' },
   placeholder: { width: 34 },
-  profileContent: { flexGrow: 1, paddingHorizontal: 20, paddingTop: 20 },
+  profileContent: { flex: 1, paddingHorizontal: 20, paddingTop: 20 },
   profileHeader: { flexDirection: 'row', alignItems: 'center' },
   avatarContainer: { position: 'relative', marginRight: 20 },
   avatar: { width: 80, height: 80, borderRadius: 40, backgroundColor: '#E5E5E5' },
@@ -208,6 +266,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   username: { fontSize: 16, color: '#666' },
+  menuContainer: { marginTop: 30, backgroundColor: '#fff', borderRadius: 8 },
+  menuItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 15,
+    paddingHorizontal: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  menuText: { fontSize: 16, color: '#333' },
   logoutButton: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -215,8 +283,9 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     paddingHorizontal: 16,
     borderRadius: 6,
-    marginTop: 30,
+    marginBottom: 30,
     justifyContent: 'center',
+    marginTop: 40,
   },
   logoutText: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
 });
